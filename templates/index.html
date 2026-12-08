@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enterprise Support Assistant</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <div class="logo">S</div>
+        <div>
+          <h1>Support Assistant</h1>
+          <p class="status"><span class="dot"></span> Online &middot; Typically replies instantly</p>
+        </div>
+      </div>
+      <button id="resetBtn" class="ghost-btn" title="Start a new conversation">New chat</button>
+    </header>
+
+    <main id="chat" class="chat" aria-live="polite"></main>
+
+    <div id="suggestions" class="suggestions">
+      <button class="chip">Track my order</button>
+      <button class="chip">Refund policy</button>
+      <button class="chip">Reset my password</button>
+      <button class="chip">Talk to a human</button>
+    </div>
+
+    <form id="chatForm" class="composer" autocomplete="off">
+      <input id="messageInput" type="text" placeholder="Type your question..." maxlength="2000" />
+      <button id="sendBtn" type="submit" aria-label="Send">Send</button>
+    </form>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
